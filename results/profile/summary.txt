@@ -1,0 +1,32 @@
+Total CPU time sampled: 15.78 s across 15 threads
+
+CPU time by prover phase (innermost frame naming a component):
+  sumcheck            63.9%   10.09 s
+  brakedown_encode    23.2%    3.66 s
+  other                8.6%    1.35 s
+  hash_merkle          3.0%    0.47 s
+  fhe_lattice          1.0%    0.17 s
+  piop_other           0.2%    0.03 s
+  pcs_other            0.1%    0.02 s
+
+CPU time by kind of leaf work:
+  field_arith         56.5%    8.91 s
+  sync_wait           22.4%    3.53 s
+  other_compute        9.2%    1.45 s
+  memory               8.0%    1.26 s
+  hash                 4.0%    0.63 s
+
+Top 5 leaf functions (full names):
+   55.9%  <algebra::extension::binomial_extension::BinomialExtensionField<algebra::baby_bear::BabyBear, 4> as core::ops::arith::Mul>::mul
+    7.4%  __psynch_cvwait
+    5.5%  rayon::iter::plumbing::bridge_producer_consumer::helper::<rayon::iter::zip::ZipProducer<rayon::slice::chunks::ChunksExactMutProducer<algebra::baby_bear::BabyBear>, rayon::slice::chunks::ChunksExactProducer<algebra::baby_
+    5.1%  swtch_pri
+    4.8%  [libsystem_malloc.dylib]
+
+Top 20 functions by self CPU time:
+   55.9%  ::mul
+    7.4%  __psynch_cvwait
+    5.5%  rayon::iter::plumbing::bridge_producer_consumer::helper::<rayon::iter::zip::ZipProducer, rayon::iter::for_each
+    5.1%  swtch_pri
+    4.8%  [libsystem_malloc.dylib]
+    3.7%  rayon::iter::plumbing::bridge_producer_consumer::helper::<rayon::iter::zip::ZipProducer<rayon::slice::IterProd

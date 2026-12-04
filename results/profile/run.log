@@ -1,0 +1,93 @@
+Parameters: Parameters {
+    lwe_params: LWEParameters {
+        dimension: 728,
+        plain_modulus: 4,
+        secret_key_type: Binary,
+        noise_standard_deviation: 11000.0,
+    },
+    blind_rotation_params: BlindRotationParameters {
+        dimension: 1024,
+        modulus: 2013265921,
+        noise_standard_deviation: 41.9,
+        secret_key_type: Ternary,
+        basis: Basis {
+            basis: 256,
+            decompose_len: 4,
+            mask: 255,
+            bits: 8,
+        },
+    },
+    key_switching_params: KeySwitchingParameters {
+        basis_bits: 5,
+        noise_standard_deviation: 11000.0,
+    },
+    process_before_blind_rotation: ProcessBeforeBlindRotation {
+        lut_step: 1,
+        twice_ring_dimension_value: 2048,
+        twice_ring_dimension_modulus: PowOf2Modulus {
+            mask: 2047,
+        },
+    },
+}
+
+Secret Key Generation done!
+
+Evaluation Key Generation done!
+
+Binary Blind Rotation with Trace
+NAND Evaluation Time is : 92.208709ms
+
+nand Noise: 14703433 < 125829120
+
+--- Starting verification of nand ---
+
+Preparing parameters time: 305.012125ms
+
+[Prover] Starting to generate proofs for modulus switching.
+[Prover] Modulus switching proof generation time: 30.674292ms
+
+[Prover] Starting to generate proofs for blind rotation.
+[Prover] Blind rotation proof generation time: 2.964957584s
+
+[Prover] Starting to generate proofs for key switching.
+[Prover] Key switching proof generation time: 37.281958ms
+
+[Prover] Starting to generate proofs for sample extraction.
+[Prover] Sample extraction proof generation time: 4.607834ms
+
+--- Proofs generation done! ---
+
+Proof generation time: 3.037643583s
+
+[Verifier] Starting to check modulus switching.
+[Verifier] Modulus switching verification time: 13.477125ms
+
+[Verifier] Starting to check blind rotation.
+[Verifier] Blind rotation verification time: 182.769125ms
+
+[Verifier] Starting to check key switching.
+[Verifier] Key switching verification time: 11.766208ms
+
+[Verifier] Starting to check sample extraction.
+[Verifier] Sample extraction verification time: 816.75µs
+
+--- Proofs verification done! ---
+
+Proof verification total time: 208.902459ms
+
+--- SNARK Statistics Summary ---
+
+Prover Total Time: 3.037643583s
+Prover PCS Time (including commit and open): 573.394542ms, accounts for 18.88%
+Prover PIOP Time: 2.464249041s
+
+Verifier Total Time: 208.902459ms
+Verifier PCS Time (including commit and open): 207.530209ms, accounts for 99.34%
+Verifier PIOP Time: 1.37225ms
+
+Proof Sizes: 135.45444869995117 MB total
+PCS Proof Sizes: 135.27795505523682 MB, accounts for 99.87%
+PIOP Proof Sizes: 0.17649364471435547 MB
+
+✓ Statistics appended to: statistics/babybear_statistics.csv (Run #41)
+Stopping profile.
