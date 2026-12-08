@@ -15,9 +15,9 @@ Upstream code: HasteBoots v1.0 artifact, [Zenodo 10.5281/zenodo.20275781](https:
 
 | Parameter set | Prover (mean ± sd) | Paper (M4 Pro) | PCS share of prover | Verifier | Proof size (paper) | Peak RSS |
 |---|---|---|---|---|---|---|
-| Zama | 6.33 ± 0.55 s | 8.45 s | 27.3% | 372 ms | 181.54 MB (181.55) | 13.5 GB |
-| BabyBear | 2.86 ± 0.05 s | 3.51 s | 19.8% | 202 ms | 135.45 MB (135.45) | 5.4 GB |
-| Goldilocks | 3.82 ± 0.10 s | 5.09 s | 25.6% | 278 ms | 162.52 MB (162.51) | 11.5 GB |
+| Zama | 6.33 ± 0.55 s | 8.45 s | 27.3% | 372 ms | 181.54 MB (181.55) | 14.2 GB |
+| BabyBear | 2.86 ± 0.05 s | 3.51 s | 19.8% | 202 ms | 135.45 MB (135.45) | 5.7 GB |
+| Goldilocks | 3.82 ± 0.10 s | 5.09 s | 25.6% | 278 ms | 162.52 MB (162.51) | 12.0 GB |
 
 Proof sizes match the paper exactly. Prover times are 19–25% lower than the paper's. I didn't investigate why; the compiler version and chip bin are the obvious candidates.
 
@@ -53,7 +53,7 @@ By kind of work at the leaf:
 ## What I take from this
 
 1. On CPU, the prover is dominated by extension-field multiplication inside sumcheck. NoCap-style hardware (wide modular multiply arrays) targets exactly this operation, so a prover accelerator would cut prover time.
-2. It wouldn't touch the other two costs. Proofs are 135–182 MB per bootstrapping, and the process peaks at 5–13 GB. Proof size is a property of the commitment scheme (Brakedown). The authors' spreadsheet shows smaller-proof alternatives (BaseFold, Dory) cost much more prover time, or rely on pairings that aren't post-quantum. Deciding the right design point means co-designing the proof system and the hardware together.
+2. It wouldn't touch the other two costs. Proofs are 135–182 MB per bootstrapping, and the process peaks at 6–14 GB. Proof size is a property of the commitment scheme (Brakedown). The authors' spreadsheet shows smaller-proof alternatives (BaseFold, Dory) cost much more prover time, or rely on pairings that aren't post-quantum. Deciding the right design point means co-designing the proof system and the hardware together.
 3. Multicore scaling stops at ~3.6x, so a laptop CPU won't close the gap by adding cores.
 
 ## Limits
