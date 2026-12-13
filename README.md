@@ -50,6 +50,23 @@ By kind of work at the leaf:
 - At least 12.5% is threads waiting or yielding (`__psynch_cvwait`, `swtch_pri`). Rayon helper frames make the exact split between compute and waiting unclear.
 - About 8% is allocation and memory movement, and about 4% is SHA-256 compression.
 
+## 4. Batch size (b instances per proof, BabyBear, 3 runs each; b = 32: 2 runs)
+
+The upstream batch example with `LOG_BATCH_SIZE` read from an environment variable (the only change; copy in `../upstream-batch/`). It replicates one blind-rotation trace across the batch, so this measures how cost scales with b, not b independent bootstrappings. The authors call this batch proof simplified.
+
+| b | Prover (mean) | Per instance | Proof size | Verify | Peak footprint |
+|---|---|---|---|---|---|
+| 1 | 3.14 s | 3.14 s | 135.4 MB | 0.19 s | 5.3 GiB |
+| 2 | 5.31 s | 2.66 s | 169.9 MB | 0.27 s | 9.1 GiB |
+| 4 | 11.03 s | 2.76 s | 196.9 MB | 0.35 s | 16.4 GiB |
+| 8 | 22.60 s | 2.82 s | 250.3 MB | 0.50 s | 30.9 GiB |
+| 16 | 45.43 s | 2.84 s | 293.2 MB | 0.65 s | 58.7 GiB |
+| 32 | 108.79 s | 3.40 s | 393.1 MB | 1.25 s | 115.1 GiB |
+
+- Proving does not amortize: about 2.7–2.9 s per instance up to b = 16.
+- Proof size and verification grow sublinearly: 135 → 293 MB and 0.19 → 0.65 s from b = 1 to 16.
+- Peak footprint (macOS `peak memory footprint`) is about 2 GiB + 3.6 GiB per instance. At b = 32 it exceeds the 64 GB machine, so that row includes paging (swap reached 28 GB).
+
 ## What I take from this
 
 1. On CPU, the prover is dominated by extension-field multiplication inside sumcheck. NoCap-style hardware (wide modular multiply arrays) targets exactly this operation, so a prover accelerator would cut prover time.
@@ -68,6 +85,7 @@ By kind of work at the leaf:
 ```bash
 bench/run_repro.sh                  # Table 2, writes results/repro.csv
 bench/run_scaling.sh                # thread scaling, writes results/scaling.csv
+bench/run_batch.sh                  # batch sweep (needs ../upstream-batch), writes results/batch.csv
 samply record --save-only --unstable-presymbolicate --rate 2000 \
   -o results/profile/babybear.json.gz <debug-info build>/zk_nand_babybear
 python3 bench/analyze_profile.py results/profile/babybear.json.gz
